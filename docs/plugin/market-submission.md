@@ -40,7 +40,7 @@ https://github.com/funwave392-sys/line-harness-plugin-line-mobile-order/blob/mai
 - L Harness 本体 v0.24.3
 - `@line-harness/sdk` 0.24.0
 - Cloudflare Workers ＋ D1（`compatibility_date` 2026-09-07）、wrangler 4.165.0、Node.js 22 以上
-- テスト：型チェックと自動テスト 67件（金額のサーバー計算、冪等キー、権限、QR の改ざん、確認モードなど）
+- テスト：型チェックと自動テスト 67件（金額のサーバー計算、冪等キー、権限、QR の改ざん、確認モードなど）。実機では、LINE からの注文13件、会計・返金・取り消し、確認モードと実際の LINE 通知、会員カードのポイントの付与と取り消しを確認
 - 既知の制限：
   - オンライン決済なし、数の在庫管理なし
   - 定期処理がないときの再送は、スタッフ画面の読み直しのついで
