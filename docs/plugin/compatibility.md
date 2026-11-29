@@ -6,7 +6,7 @@
 
 | | 版・内容 |
 | --- | --- |
-| L Harness 本体 | テスト用の L Harness（ハーネステスト）で確認。本体の版は API の認証が要るため未記入。**申請の前に、管理画面で版を確かめて書く** |
+| L Harness 本体 | v0.24.3（テスト用の L Harness「ハーネステスト」。管理画面の左下の表示で確認） |
 | SDK | `@line-harness/sdk` 0.24.0（固定。`package-lock.json` で管理） |
 | 実行環境 | Cloudflare Workers（`compatibility_date` 2026-09-07、`nodejs_compat`・`global_fetch_strictly_public`）、D1、wrangler 4.165.0 |
 | 開発環境 | Node.js 24.16.0（22 以上が必要）、Windows 11、vitest 4.1.12 |

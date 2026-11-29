@@ -37,7 +37,7 @@ https://github.com/funwave392-sys/line-harness-plugin-line-mobile-order/blob/mai
 
 ## 動作確認した本体・SDK・実行環境のバージョン
 
-- L Harness 本体：（版を書く）
+- L Harness 本体 v0.24.3
 - `@line-harness/sdk` 0.24.0
 - Cloudflare Workers ＋ D1（`compatibility_date` 2026-09-07）、wrangler 4.165.0、Node.js 22 以上
 - テスト：型チェックと自動テスト 67件（金額のサーバー計算、冪等キー、権限、QR の改ざん、確認モードなど）
