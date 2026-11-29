@@ -29,11 +29,11 @@ Zerdy（ゼルディ）モバイルオーダー `line-harness-plugin-line-mobile
 
 ## ソースコードURL・ライセンス
 
-（公開したリポジトリの URL）／MIT License
+https://github.com/funwave392-sys/line-harness-plugin-line-mobile-order ／MIT License
 
 ## 導入・停止手順のURL
 
-（公開したリポジトリの `docs/plugin/install-and-stop.md` の URL）
+https://github.com/funwave392-sys/line-harness-plugin-line-mobile-order/blob/main/docs/plugin/install-and-stop.md
 
 ## 動作確認した本体・SDK・実行環境のバージョン
 
@@ -80,4 +80,4 @@ Zerdy（ゼルディ）モバイルオーダー `line-harness-plugin-line-mobile
 
 ## 作者名・サポート窓口URL
 
-Funwave International Co., Ltd.／（サポート窓口の URL：GitHub の Issue か、お問い合わせのページ）
+Funwave International Co., Ltd.／https://github.com/funwave392-sys/line-harness-plugin-line-mobile-order （個別のサポートはしていません。MIT License のとおり現状のままの提供で、使うかどうかは利用者の判断と責任です。不具合の報告は Issues に書けますが、返事や直す時期は約束しません）

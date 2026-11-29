@@ -5,6 +5,13 @@
 
 > このプラグインは Funwave International が作ったもので、L Harness の開発元の公式のものではありません。LINE ヤフー株式会社とも関係はありません。「L Harness」「LINE」は、それぞれの持ち主の名前です。L Harness 本体は [line-harness-oss](https://github.com/Shudesu/line-harness-oss)（MIT License）です。
 
+## サポートについて
+
+- 個別のサポート、導入の代行、問い合わせへの返事はしていません。
+- [MIT License](LICENSE) のとおり、現状のままの提供です。使うかどうかは、利用する方の判断と責任でお願いします。
+- 不具合の報告は GitHub の Issues に書けます。ただし、返事や直す時期は約束しません。
+- API キーやお客さまの情報は、Issues に書かないでください。
+
 - Cloudflare Workers ＋ プラグイン専用の D1（L Harness 本体の D1 には手を入れません）
 - Hono / Preact / Vite / Vitest / `@line-harness/sdk` 0.24.0（会員カードと同じ作り）
 - お客さまへのLINE通知は、必ず L Harness 経由で送ります（LINEの送信APIは直接呼びません）
