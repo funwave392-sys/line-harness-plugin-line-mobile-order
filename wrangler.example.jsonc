@@ -1,0 +1,48 @@
+{
+  // このファイルはひな形です。`wrangler.jsonc` にコピーして自分の値を入れてください（wrangler.jsonc は git に入りません）。
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // L Harness本体・会員カードとは別のWorker名
+  "name": "line-harness-plugin-line-mobile-order",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-07",
+  // global_fetch_strictly_public: L Harness・会員カードが同じCloudflareアカウントの workers.dev にあっても
+  // 公開インターネット経由で呼べるようにする（ないと本文なしの 404 / エラー1042 になる）
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  // 画面（LIFF・スタッフ・管理）は npm run build:web で dist-web に出力して配信します。
+  "assets": {
+    "directory": "./dist-web",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*", "/health", "/mcp", "/.well-known/*"]
+  },
+  // プラグイン専用のD1。L Harness本体・会員カードのD1とは別に作成します（README参照）。
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "line-mobile-order",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // 最初は定期処理なし（[]）で始める。なくても、送信待ち（LINE通知・ポイント）はスタッフ画面の読み直しのついでに再送する。
+  // 動作を確かめたら ["*/5 * * * *"] にする：5分ごとに再送し、日本時間4:00の回で古いログイン記録などを掃除する。
+  // 無料プランの cron はアカウントで5つまで。止めるときは [] に戻して再デプロイする。
+  "triggers": { "crons": [] },
+  "vars": {
+    // L Harness本体APIのオリジン（管理画面の /console は付けない）
+    "LINE_HARNESS_API_URL": "https://your-line-harness.example.workers.dev",
+    // L HarnessのLINEアカウントID（友だちの突き合わせに使用）
+    "LINE_ACCOUNT_ID": "",
+    // 確認モード。"false" にするまでL HarnessへLINE通知を送りません（送る内容だけ記録）。
+    "DRY_RUN": "true",
+    // LIFFアプリのID（公開値）と、LIFFを作成したLINEログインチャネルのチャネルID
+    "LIFF_ID": "",
+    "LINE_LOGIN_CHANNEL_ID": "",
+    // 会員カード（ポイント連携）のURLと店舗ID。空ならポイント連携はしません。
+    "MEMBER_CARD_API_URL": "",
+    "MEMBER_CARD_STORE_ID": ""
+  }
+  // secret（wrangler secret put / ローカルは .dev.vars）:
+  //   LINE_HARNESS_API_KEY, QR_SIGNING_SECRET, SESSION_SECRET, MEMBER_CARD_API_SECRET
+}

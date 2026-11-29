@@ -1,0 +1,41 @@
+{
+  "name": "line-harness-plugin-line-mobile-order",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Funwave International Co., Ltd.",
+  "scripts": {
+    "dev": "npm run build:web && wrangler dev --port 8790 --test-scheduled",
+    "dev:web": "vite build --watch",
+    "build:web": "vite build",
+    "db:migrate:local": "wrangler d1 migrations apply line-mobile-order --local",
+    "db:migrate:remote": "wrangler d1 migrations apply line-mobile-order --remote",
+    "create-owner": "node scripts/create-owner.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web/tsconfig.json && tsc --noEmit -p test/tsconfig.json",
+    "test": "vitest run",
+    "build": "npm run build:web && wrangler deploy --dry-run",
+    "deploy": "npm run build:web && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.11.0",
+    "@line-harness/sdk": "0.24.0",
+    "hono": "^4.13.18"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261116.1",
+    "@line/liff": "^2.32.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "preact": "^11.2.0",
+    "qrcode": "^1.5.4",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

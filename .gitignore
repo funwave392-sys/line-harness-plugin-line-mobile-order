@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-web/
+dist-mcp/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+*.tsbuildinfo
+worker-configuration.d.ts
+.owner-seed.sql
+wrangler.jsonc
+
+# ローカル確認用
+.claude/
+dist-lp/

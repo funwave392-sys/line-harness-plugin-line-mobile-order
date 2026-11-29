@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Zerdy（ゼルディ）の使い方を、お客さま・スタッフ・オーナー向けにイラスト付きでまとめたガイドです。">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Zerdy ガイド</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* 会員カードのガイドと同じ作り（色・文字・スマホのイラスト）。並べて配っても揃って見えるようにする */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1f2530;
+  --muted: #5d6676;
+  --line: #dde1e8;
+  --accent: #06a85a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f5ec;
+  --note: #fff6e0;
+  --note-ink: #6b4a00;
+  --phone: #1c2129;
+  --screen: #ffffff;
+  --screen-ink: #1f2530;
+  --st-new: #d92d20;
+  --st-accepted: #b54708;
+  --st-cooking: #175cd3;
+  --st-ready: #067647;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1b2129; --ink: #e8ebf0; --muted: #a2abb9; --line: #2e3642;
+    --accent: #2fc77c; --accent-ink: #08130d; --accent-soft: #163526;
+    --note: #3a2f12; --note-ink: #f5dc9a; --phone: #05070a; --screen: #f4f6f8; --screen-ink: #1f2530;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1b2129; --ink: #e8ebf0; --muted: #a2abb9; --line: #2e3642;
+  --accent: #2fc77c; --accent-ink: #08130d; --accent-soft: #163526;
+  --note: #3a2f12; --note-ink: #f5dc9a; --phone: #05070a; --screen: #f4f6f8; --screen-ink: #1f2530;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.85;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.4; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 6vw, 42px); }
+h2 { font-size: clamp(22px, 4.4vw, 28px); }
+h3 { font-size: 18px; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; padding-block: 48px 32px; }
+.hero > div { min-width: 0; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--accent); font-weight: 700; }
+.lead { font-size: 17px; color: var(--muted); margin-top: 14px; }
+.who { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.who span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 14px; }
+
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.toc-scroll { overflow-x: auto; }
+.toc ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; width: max-content; }
+.toc a { display: block; padding: 6px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.toc a:hover { background: var(--accent-soft); }
+
+section { padding-block: 56px 8px; scroll-margin-top: 60px; }
+.sec-head { display: grid; gap: 8px; margin-bottom: 24px; }
+.sec-head p { color: var(--muted); }
+
+/* スマホのイラスト */
+.phone { width: 220px; max-width: 100%; aspect-ratio: 9 / 18.5; margin: 0 auto; background: var(--phone); border-radius: 34px; padding: 10px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.35); }
+.screen { background: var(--screen); color: var(--screen-ink); border-radius: 26px; height: 100%; overflow: hidden; display: flex; flex-direction: column; font-size: 11px; line-height: 1.5; position: relative; }
+.notch { width: 70px; height: 16px; background: var(--phone); border-radius: 0 0 12px 12px; margin: 0 auto; flex: none; }
+.scr-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; }
+.scr-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 11px; }
+.pill { font-size: 9px; padding: 1px 8px; border-radius: 99px; background: #eef0f3; color: #344054; font-weight: 700; }
+.chips { display: flex; gap: 4px; }
+.chips span { font-size: 9px; padding: 1px 8px; border-radius: 99px; border: 1px solid #d0d5dd; }
+.chips span.on { background: #1f2530; color: #fff; border-color: #1f2530; }
+.item { display: flex; gap: 6px; border: 1px solid #e3e6eb; border-radius: 8px; padding: 5px; align-items: center; }
+.item .ph { width: 34px; height: 34px; border-radius: 6px; flex: none; }
+.item .nm { font-weight: 700; font-size: 10px; }
+.item .pr { font-size: 10px; }
+.item.sold { opacity: .5; }
+.badge-mini { font-size: 8px; font-weight: 700; padding: 0 6px; border-radius: 99px; background: #fef0c7; color: #93370d; }
+.badge-sold { background: #fee4e2; color: #b42318; }
+.ph-1 { background: linear-gradient(135deg, #f4b860, #c4622d); }
+.ph-2 { background: linear-gradient(135deg, #9fd3a8, #3e8e5a); }
+.ph-3 { background: linear-gradient(135deg, #f7d774, #d49a1c); }
+.ph-4 { background: linear-gradient(135deg, #b7c6e5, #5a73a8); }
+.cartbar { margin-top: auto; background: #06a85a; color: #fff; border-radius: 8px; padding: 6px 8px; display: flex; justify-content: space-between; font-weight: 700; font-size: 10px; }
+.mini-row { display: flex; justify-content: space-between; border-bottom: 1px solid #eceff3; padding-block: 3px; }
+.mini-row span:last-child { font-weight: 700; }
+.st { font-size: 8px; font-weight: 700; padding: 0 6px; border-radius: 99px; }
+.st-new { background: #fee4e2; color: var(--st-new); }
+.st-accepted { background: #fffaeb; color: var(--st-accepted); }
+.st-cooking { background: #eff8ff; color: var(--st-cooking); }
+.st-ready { background: #ecfdf3; color: var(--st-ready); }
+.ticket { border: 1px solid #e3e6eb; border-radius: 8px; padding: 5px 6px; display: grid; gap: 2px; }
+.ticket.new { border: 2px solid var(--st-new); }
+.ticket .hd { display: flex; justify-content: space-between; align-items: center; }
+.ticket .where { font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+.ticket .ln { display: flex; gap: 6px; font-size: 10px; }
+.ticket .ln b { min-width: 16px; }
+.ticket .btn-mini { margin-top: 2px; }
+.btn-mini { background: #06a85a; color: #fff; border-radius: 6px; text-align: center; padding: 3px; font-weight: 700; font-size: 10px; }
+.btn-ghost { border: 1px solid #d0d5dd; border-radius: 6px; text-align: center; padding: 3px; font-size: 10px; }
+.tables-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.tables-mini div { border: 1px solid #e3e6eb; border-radius: 6px; padding: 4px; font-size: 9px; }
+.tables-mini b { display: block; font-family: var(--font-display); font-size: 13px; }
+.tables-mini .busy { background: #f0fdf4; border-color: #06a85a; }
+.tables-mini .alert { border: 2px solid var(--st-new); }
+.line-chat { background: #8cabd9; flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.bubble { background: #fff; border-radius: 12px; padding: 6px 8px; font-size: 10px; max-width: 88%; white-space: pre-line; }
+.oa { display: flex; gap: 4px; align-items: flex-start; }
+.oa .ic { width: 20px; height: 20px; border-radius: 50%; background: #06a85a; flex: none; color: #fff; font-size: 9px; display: grid; place-items: center; font-weight: 700; }
+
+/* 3つの画面 */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.trio figure { margin: 0; display: grid; gap: 14px; align-content: start; }
+.trio figcaption { text-align: center; }
+.trio figcaption b { display: block; font-family: var(--font-display); font-size: 18px; }
+.trio figcaption span { color: var(--muted); font-size: 14px; }
+.tag-who { display: inline-block; font-size: 12px; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); margin-bottom: 4px; }
+
+/* 流れ（順番に意味があるので番号を付ける） */
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.step .num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-family: var(--font-display); }
+.step svg { width: 100%; height: auto; max-height: 110px; }
+.step p { font-size: 14px; }
+.step h3 { font-size: 16px; }
+.who-tag { font-size: 11px; color: var(--muted); }
+
+/* 営業の形 */
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mode { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.mode svg { width: 56px; height: 56px; color: var(--accent); }
+.mode h3 { font-size: 17px; }
+.mode p { font-size: 14px; color: var(--muted); }
+
+/* 注文の状態 */
+.status-line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 8px; }
+.status-line div { position: relative; text-align: center; padding-top: 34px; font-size: 14px; }
+.status-line div::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--bg); z-index: 1; }
+.status-line div::after { content: ""; position: absolute; top: 17px; left: 50%; width: 100%; height: 3px; background: var(--line); }
+.status-line div:last-child::after { display: none; }
+.status-line b { display: block; font-family: var(--font-display); }
+.status-line span { color: var(--muted); font-size: 12px; }
+
+/* スタッフ画面のタブ */
+.staff-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.staff-tab { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: start; }
+.staff-tab .shot { background: var(--screen); color: var(--screen-ink); border-radius: 12px; padding: 8px; border: 1px solid var(--line); font-size: 11px; display: grid; gap: 4px; }
+.staff-tab h3 { font-size: 17px; margin-bottom: 4px; }
+.staff-tab ul { margin: 0; padding-left: 1.2em; font-size: 14px; color: var(--muted); }
+
+/* 通知 */
+.notify { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.notify > div { min-width: 0; }
+table.plain { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+table.plain th, table.plain td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+table.plain th { color: var(--muted); font-weight: 500; font-size: 13px; }
+table.plain tr:last-child td { border-bottom: 0; }
+.on-off { font-weight: 700; }
+.on-off.on { color: var(--accent); }
+
+/* ポイント連携の図 */
+.bridge { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 6px; }
+.box h3 { font-size: 16px; }
+.box p { font-size: 14px; color: var(--muted); }
+.arrow { display: grid; gap: 6px; justify-items: center; font-size: 13px; color: var(--muted); text-align: center; }
+.arrow svg { width: 64px; height: 24px; color: var(--accent); }
+.mcard { border-radius: 12px; padding: 10px 12px; color: #fff; aspect-ratio: 1.6 / 1; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #c98a5a, #6e3b1a); max-width: 220px; }
+.mcard .top { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .08em; }
+.mcard .rank { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+.mcard .pts b { font-size: 18px; }
+
+/* ルール */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+.rule svg { width: 44px; height: 44px; }
+.rule h3 { font-size: 16px; }
+.rule p { font-size: 14px; color: var(--muted); }
+
+.note { background: var(--note); color: var(--note-ink); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.tile svg { width: 32px; height: 32px; color: var(--accent); }
+.tile h3 { font-size: 16px; }
+.tile p { font-size: 14px; color: var(--muted); }
+
+ol.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+ol.steps li::marker { font-weight: 700; color: var(--accent); }
+
+.qr-stand { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; justify-items: center; gap: 6px; max-width: 220px; margin: 0 auto; }
+.qr-stand .no { font-family: var(--font-display); font-size: 28px; font-weight: 700; }
+.qr-stand svg.qr { width: 120px; height: 120px; }
+.qr-stand small { color: var(--muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.split > div { min-width: 0; }
+
+.faq { display: grid; gap: 8px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.faq summary { cursor: pointer; padding-block: 14px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "＋"; color: var(--accent); flex: none; }
+.faq details[open] summary::after { content: "－"; }
+.faq details p { padding-bottom: 14px; color: var(--muted); font-size: 15px; }
+
+footer { margin-top: 56px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-block: 28px 16px; }
+  .trio, .modes { grid-template-columns: 1fr; gap: 24px; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .staff-tabs { grid-template-columns: 1fr; }
+  .notify, .split { grid-template-columns: 1fr; }
+  .bridge { grid-template-columns: 1fr; }
+  .arrow svg { transform: rotate(90deg); }
+}
+@media (max-width: 420px) {
+  .flow { grid-template-columns: 1fr; }
+  .staff-tab { grid-template-columns: 1fr; }
+  .status-line { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .status-line div:nth-child(2)::after { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket.new { animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,45,32,.0); } 50% { box-shadow: 0 0 0 4px rgba(217,45,32,.18); } }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Zerdy（ゼルディ）ガイド</div>
+    <h1>注文は、お客さまの<br>LINEから。</h1>
+    <p class="lead">テーブルのQRを読むだけで、メニューを見て注文できます。お店はスマホやタブレットで注文を受け取り、会計を済ませると、LINEの会員カードにポイントが付きます。</p>
+    <div class="who"><span>お客さま</span><span>スタッフ</span><span>オーナー</span></div>
+  </div>
+  <div>
+    <div class="phone" aria-label="お客さまの注文画面のイメージ">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="scr-body">
+          <div class="scr-top"><span>サンプル食堂</span><span class="pill">テーブル A1</span></div>
+          <div class="chips"><span class="on">おすすめ</span><span>お食事</span><span>ドリンク</span></div>
+          <div class="item"><div class="ph ph-1"></div><div><div class="nm">唐揚げ定食 <span class="badge-mini">おすすめ</span></div><div class="pr">980円</div></div></div>
+          <div class="item"><div class="ph ph-2"></div><div><div class="nm">季節の野菜サラダ</div><div class="pr">580円</div></div></div>
+          <div class="item"><div class="ph ph-3"></div><div><div class="nm">生ビール</div><div class="pr">600円</div></div></div>
+          <div class="item sold"><div class="ph ph-4"></div><div><div class="nm">本日の煮魚 <span class="badge-mini badge-sold">売り切れ</span></div><div class="pr">1,080円</div></div></div>
+          <div class="cartbar"><span>2点 1,580円</span><span>注文内容を確認 ›</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <div class="toc-scroll">
+    <ul>
+      <li><a href="#screens">3つの画面</a></li>
+      <li><a href="#modes">営業の形</a></li>
+      <li><a href="#dinein">店内の注文</a></li>
+      <li><a href="#takeout">テイクアウト</a></li>
+      <li><a href="#staff">スタッフ画面</a></li>
+      <li><a href="#notify">LINE通知と通数</a></li>
+      <li><a href="#points">ポイント</a></li>
+      <li><a href="#admin">管理画面</a></li>
+      <li><a href="#start">はじめる手順</a></li>
+      <li><a href="#rules">決まりごと</a></li>
+      <li><a href="#trouble">困ったとき</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="screens">
+  <div class="sec-head">
+    <h2>3つの画面があります</h2>
+    <p>どの画面も、スマホの縦画面で使えます。タブレットやPCでは、同じ画面が広く表示されます。</p>
+  </div>
+  <div class="trio">
+    <figure>
+      <div class="phone" aria-label="お客さまの注文履歴の画面">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="scr-body">
+            <div class="scr-top"><span>注文履歴・お会計</span><span class="pill">A1</span></div>
+            <div class="ticket">
+              <div class="hd"><b>注文 1</b><span class="st st-cooking">調理中</span></div>
+              <div class="mini-row"><span>唐揚げ定食 ×1</span><span>980円</span></div>
+              <div class="mini-row"><span>生ビール ×1</span><span>600円</span></div>
+            </div>
+            <div class="ticket">
+              <div class="hd"><b>注文 2 <span class="pill">同じテーブルの方</span></b><span class="st st-new">注文済み</span></div>
+              <div class="mini-row"><span>枝豆 ×1</span><span>380円</span></div>
+            </div>
+            <div class="mini-row" style="font-size:12px"><span>このテーブルの合計</span><span>1,960円</span></div>
+            <p style="color:#5d6676">お会計はお帰りの際にレジでお願いします。</p>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="tag-who">お客さま</span><b>LINEで注文</b><span>テーブルのQRから。追加の注文も、同じテーブルの人の注文も、ひとつの伝票にまとまります。</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone" aria-label="スタッフのキッチン画面">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="scr-body">
+            <div class="scr-top"><span>キッチン（新規1）</span><span class="pill">🔔</span></div>
+            <div class="ticket new">
+              <div class="hd"><span class="where">A2</span><span class="st st-new">注文済み</span></div>
+              <div class="ln"><b>×2</b><span>唐揚げ定食<br><span style="color:#5d6676">大盛り</span></span></div>
+              <div class="btn-mini">受付</div>
+            </div>
+            <div class="ticket">
+              <div class="hd"><span class="where">持帰 山田</span><span class="st st-cooking">調理中</span></div>
+              <div class="ln"><b>×1</b><span>焼き鯖定食</span></div>
+              <div class="btn-mini">できあがり</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="tag-who">スタッフ</span><b>注文を受け取る</b><span>新しい注文が届くと、音が鳴って赤い枠で知らせます。会計やハンディ注文も、この画面からできます。</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone" aria-label="オーナーの管理画面">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="scr-body">
+            <div class="scr-top"><span>管理画面</span><span class="pill">オーナー</span></div>
+            <div class="chips"><span class="on">売上</span><span>メニュー</span><span>QR</span></div>
+            <div class="mini-row"><span>11/19 店内</span><span>48,600円</span></div>
+            <div class="mini-row"><span>11/19 持帰</span><span>12,300円</span></div>
+            <div class="mini-row"><span>唐揚げ定食</span><span>×32</span></div>
+            <div class="mini-row"><span>生ビール</span><span>×41</span></div>
+            <div class="btn-ghost">QRコードを表示・印刷</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="tag-who">オーナー</span><b>お店を整える</b><span>メニュー・写真・テーブルのQR・スタッフ・通知の文面を設定し、売上を見られます。</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="sec-head">
+    <h2>営業の形は、最初に選びます</h2>
+    <p>管理画面に最初にログインしたときに選びます。あとから「お店の設定・通知」で変えられます。</p>
+  </div>
+  <div class="modes">
+    <div class="mode">
+      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="10" y="22" width="36" height="6" rx="2"/><path d="M14 28v18M42 28v18"/><rect x="22" y="8" width="12" height="12" rx="2"/><path d="M25 11h2v2h-2zM29 15h2v2h-2z" fill="currentColor"/></svg>
+      <h3>店内のみ</h3>
+      <p>テーブルのQRから注文。スタッフがテーブル番号を選んで注文を入れることもできます。</p>
+    </div>
+    <div class="mode">
+      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M14 20h28l-3 28H17z"/><path d="M21 20v-4a7 7 0 0 1 14 0v4"/><circle cx="28" cy="34" r="6"/><path d="M28 31v3l2 2" stroke-linecap="round"/></svg>
+      <h3>テイクアウトのみ</h3>
+      <p>受け取り時間を選んで、事前に注文。電話で受けた注文も、スタッフが入力できます。</p>
+    </div>
+    <div class="mode">
+      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="24" width="22" height="5" rx="2"/><path d="M9 29v14M25 29v14"/><path d="M33 22h18l-2 22H35z"/><path d="M38 22v-3a4 4 0 0 1 8 0v3"/></svg>
+      <h3>両方</h3>
+      <p>店内とテイクアウトの両方を受け付けます。お酒など、店内だけで出す商品も決められます。</p>
+    </div>
+  </div>
+</section>
+
+<section id="dinein">
+  <div class="sec-head">
+    <h2>店内の注文の流れ</h2>
+    <p>お客さまはアプリを入れる必要がありません。いつものLINEがそのまま使えます。</p>
+  </div>
+  <div class="flow">
+    <div class="step">
+      <div class="num">1</div>
+      <svg viewBox="0 0 160 100" aria-hidden="true"><rect x="10" y="20" width="56" height="70" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><svg x="18" y="28" width="40" height="40" viewBox="0 0 25 25" class="qr"></svg><text x="38" y="84" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="sans-serif">A1</text><rect x="96" y="12" width="44" height="80" rx="10" fill="var(--phone)"/><rect x="100" y="18" width="36" height="68" rx="6" fill="#fff"/><path d="M106 40h24M106 52h24M106 64h16" stroke="#06a85a" stroke-width="3" stroke-linecap="round"/><path d="M70 52 L92 52" stroke="var(--accent)" stroke-width="3" stroke-dasharray="4 4"/></svg>
+      <h3>QRを読む</h3>
+      <p>テーブルのQRをスマホのカメラかLINEで読みます。初回だけLINEの「許可する」を押します。</p>
+      <span class="who-tag">お客さま</span>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <svg viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="10" width="120" height="80" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><rect x="30" y="20" width="30" height="30" rx="6" fill="#f4b860"/><text x="68" y="32" font-size="11" font-weight="700" fill="var(--ink)" font-family="sans-serif">唐揚げ定食</text><text x="68" y="46" font-size="10" fill="var(--muted)" font-family="sans-serif">ごはん：大盛り</text><rect x="30" y="62" width="100" height="18" rx="6" fill="#06a85a"/><text x="80" y="75" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" font-family="sans-serif">カートに入れる</text></svg>
+      <h3>選んで注文</h3>
+      <p>写真つきのメニューから選びます。大盛りなどのオプションも選べます。金額はお店のメニューから自動で計算します。</p>
+      <span class="who-tag">お客さま</span>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <svg viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="14" width="120" height="72" rx="10" fill="var(--surface)" stroke="#d92d20" stroke-width="3"/><text x="32" y="38" font-size="16" font-weight="700" fill="var(--ink)" font-family="sans-serif">A1</text><text x="32" y="58" font-size="11" fill="var(--muted)" font-family="sans-serif">×1 唐揚げ定食</text><path d="M118 26c0-6 10-6 10 0v6l3 4h-16l3-4z" fill="#f5b100"/><circle cx="123" cy="40" r="2" fill="#f5b100"/><path d="M134 22c3 3 3 9 0 12M138 18c5 5 5 15 0 20" stroke="#f5b100" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <h3>キッチンに届く</h3>
+      <p>スタッフ画面に注文が出て、音が鳴ります。「受付」「調理開始」「できあがり」「提供済み」と進めます。</p>
+      <span class="who-tag">スタッフ</span>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <svg viewBox="0 0 160 100" aria-hidden="true"><rect x="14" y="30" width="70" height="50" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="49" y="52" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="sans-serif">お支払い</text><text x="49" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="sans-serif">1,960円</text><rect x="94" y="22" width="56" height="36" rx="7" fill="#c98a5a"/><text x="122" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">+19pt</text><text x="122" y="76" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="sans-serif">会員カード</text></svg>
+      <h3>レジで会計</h3>
+      <p>支払いを受けたら「会計済みにする」を押します。LINEで注文した人の会員カードに、ポイントが付きます。</p>
+      <span class="who-tag">スタッフ</span>
+    </div>
+  </div>
+  <div class="status-line" aria-label="注文の状態の進み方">
+    <div style="--c: var(--st-new)"><b>注文済み</b><span>届いたばかり</span></div>
+    <div style="--c: var(--st-accepted)"><b>受付済み</b><span>確認した</span></div>
+    <div style="--c: var(--st-cooking)"><b>調理中</b><span>作っている</span></div>
+    <div style="--c: var(--st-ready)"><b>できあがり</b><span>出すだけ</span></div>
+  </div>
+  <p class="note" style="margin-top:20px">お客さまの画面でも、注文の状態が自動で変わります。状態は前に進むだけで、戻すことはできません。</p>
+</section>
+
+<section id="takeout">
+  <div class="sec-head">
+    <h2>テイクアウトの流れ</h2>
+    <p>LINEのリッチメニューやお店のQRから開いて、受け取り時間を選んで注文します。</p>
+  </div>
+  <div class="split">
+    <div>
+      <ol class="steps">
+        <li><b>受け取り時間を選ぶ</b>：15分ごとなどの刻みで、選べる時間だけが出ます。1つの時間に受ける数の上限も決められます（埋まった時間は「満席」）。</li>
+        <li><b>注文する</b>：お名前を入れて注文。店内だけの商品（お酒など）は出てきません。</li>
+        <li><b>できあがったらLINEでお知らせ</b>：スタッフが「できあがり」を押すと、お客さまのLINEに届きます。</li>
+        <li><b>お店で受け取り・お支払い</b>：スタッフ画面の「ホール・会計」で会計し、「受け渡し済み」にします。</li>
+      </ol>
+      <p class="note" style="margin-top:16px">電話で受けた注文は、スタッフ画面の「注文を取る」→「テイクアウト・電話」で入力できます。</p>
+    </div>
+    <div>
+      <div class="phone" aria-label="LINEに届くできあがりのお知らせ">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="line-chat">
+            <div class="oa"><span class="ic">店</span><div class="bubble">ご注文の商品ができあがりました。
+注文番号：12
+お店でお名前か注文番号をお伝えください。</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="staff">
+  <div class="sec-head">
+    <h2>スタッフ画面の使い方</h2>
+    <p>開店したら、まず上の「🔔 音をオンにする」を押します。新しい注文は数秒ごとに自動で表示されます。</p>
+  </div>
+  <div class="staff-tabs">
+    <div class="staff-tab">
+      <div class="shot" aria-hidden="true">
+        <div class="ticket new"><div class="hd"><span class="where">B1</span><span class="st st-new">注文済み</span></div><div class="ln"><b>×1</b><span>枝豆</span></div><div class="btn-mini">受付</div></div>
+      </div>
+      <div>
+        <h3>キッチン</h3>
+        <ul><li>新しい注文は赤い枠＋音でお知らせ</li><li>品目ごとに「できた」で線を引ける</li><li>すぐ出せるものは「すぐ出す」</li></ul>
+      </div>
+    </div>
+    <div class="staff-tab">
+      <div class="shot" aria-hidden="true">
+        <div class="tables-mini"><div class="busy alert"><b>A1</b>1,960円</div><div><b>A2</b>空席</div><div class="busy"><b>B1</b>380円</div></div>
+      </div>
+      <div>
+        <h3>ホール・会計</h3>
+        <ul><li>使っているテーブルと金額が一目でわかる</li><li>タップして会計（値引きもできる）</li><li>品目・注文の取り消し、席の移動</li></ul>
+      </div>
+    </div>
+    <div class="staff-tab">
+      <div class="shot" aria-hidden="true">
+        <div class="tables-mini"><div class="busy alert"><b>A1</b></div><div><b>A2</b></div><div><b>B1</b></div></div>
+        <div class="btn-mini">A1 に送る</div>
+      </div>
+      <div>
+        <h3>注文を取る（ハンディ）</h3>
+        <ul><li>テーブル番号を選んで注文を入れる</li><li>お客さまのLINEの注文と同じ伝票に入る</li><li>電話のテイクアウト注文もここから</li></ul>
+      </div>
+    </div>
+    <div class="staff-tab">
+      <div class="shot" aria-hidden="true">
+        <div class="mini-row"><span>本日の煮魚</span><span style="color:#b42318">売り切れ中</span></div>
+        <div class="mini-row"><span>唐揚げ定食</span><span>販売中</span></div>
+        <div class="btn-ghost" style="color:#b42318;border-color:#b42318">受付を止める</div>
+      </div>
+      <div>
+        <h3>売り切れ・受付</h3>
+        <ul><li>ワンタップで売り切れ・販売中を切り替え</li><li>大盛りなど、オプションだけの売り切れも</li><li>混んだときは、LINEからの注文を一時停止</li></ul>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">音はスタッフ画面を開いているあいだだけ鳴ります。キッチンの端末は、画面がつきっぱなしになるように設定しておくと安心です。</p>
+</section>
+
+<section id="notify">
+  <div class="sec-head">
+    <h2>LINE通知と通数</h2>
+    <p>お客さまへのお知らせは、L Harness を通してLINEで送ります。<strong>1通ごとにLINEの送信数（通数）を使います。</strong></p>
+  </div>
+  <div class="notify">
+    <div>
+      <table class="plain">
+        <thead><tr><th>お知らせ</th><th>最初の設定</th></tr></thead>
+        <tbody>
+          <tr><td>新しい注文（スタッフへ）</td><td>画面の音と表示だけ。<br><span class="on-off on">通数を使いません</span></td></tr>
+          <tr><td>店内：受付したとき</td><td><span class="on-off">オフ</span></td></tr>
+          <tr><td>テイクアウト：受付したとき</td><td><span class="on-off">オフ</span></td></tr>
+          <tr><td>テイクアウト：できあがったとき</td><td><span class="on-off on">オン</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <ul class="steps" style="list-style:disc;padding-left:1.2em;display:grid;gap:8px;font-size:15px">
+        <li>オン・オフと文面は、管理画面の「お店の設定・通知」で変えられます。</li>
+        <li>文面の <code>{orderNo}</code>（注文番号）や <code>{pickupTime}</code>（受け取り時間）は、自動で置き換わります。</li>
+        <li>お店のLINEを友だち追加していない人には届きません。注文はふつうにできます。</li>
+        <li>店内のお客さまは、画面で注文の状態が見られるので、受付のお知らせはオフのままで十分です。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="points">
+  <div class="sec-head">
+    <h2>会員カードにポイントが付きます</h2>
+    <p>LINE会員カードとつながっています。お客さまは、何もしなくてもポイントがたまります。</p>
+  </div>
+  <div class="bridge">
+    <div class="box">
+      <h3>モバイルオーダー</h3>
+      <p>スタッフが「会計済みにする」を押す</p>
+      <p>返金したときは「返金」を押す</p>
+    </div>
+    <div class="arrow">
+      <svg viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h54M48 4l10 8-10 8"/></svg>
+      <span>自動で連絡<br>（二重には付かない）</span>
+    </div>
+    <div class="box">
+      <h3>LINE会員カード</h3>
+      <div class="mcard"><div class="top"><span>サンプル食堂</span><span>MEMBER</span></div><div class="rank">BRONZE</div><div class="pts">ポイント <b>1,299</b> pt</div></div>
+      <p>ランクの倍率どおりにポイントが付く。返金すると取り消される</p>
+    </div>
+  </div>
+  <div class="rules" style="margin-top:20px">
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="16" r="7"/><circle cx="30" cy="18" r="6"/><path d="M4 38c0-7 5-11 12-11s12 4 12 11M24 38c1-5 4-8 10-8 4 0 6 2 7 5"/></svg><div><h3>注文した人それぞれに</h3><p>同じテーブルで何人かがLINEで注文したときは、その人が頼んだ分だけ付きます。全額を1人にまとめることもできます。</p></div></div>
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><rect x="8" y="6" width="28" height="34" rx="4"/><path d="M14 16h16M14 23h16M14 30h9"/></svg><div><h3>ハンディ注文だけの伝票</h3><p>LINEで注文した人がいないと、ポイントは付きません。お客さまにテーブルのQRを読んでもらえば、その人に付けられます。</p></div></div>
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M8 22a14 14 0 1 0 4-10"/><path d="M8 6v8h8"/></svg><div><h3>返金したとき</h3><p>付けたポイントは自動で取り消されます。お客さまがもう使っていたら、管理画面に「失敗」と出るので、会員カードで手動調整します。</p></div></div>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="sec-head">
+    <h2>管理画面でできること</h2>
+    <p>管理画面はオーナーだけが使えます。スマホからも操作できます。</p>
+  </div>
+  <div class="admin-grid">
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 27V15M12 27V9M19 27V13M26 27V5"/></svg><h3>売上・伝票</h3><p>日ごと・商品ごとの売上。伝票の中身と、通知・ポイントの送信状況。返金。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4"/><circle cx="13" cy="13" r="3"/><path d="M5 23l7-6 5 4 4-3 6 5"/></svg><h3>メニュー</h3><p>カテゴリ・商品・写真（スマホで撮ってそのまま）・オプション・販売時間帯・アレルギー。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9"/><rect x="18" y="5" width="9" height="9"/><rect x="5" y="18" width="9" height="9"/><path d="M18 18h4v4M27 18v9h-9"/></svg><h3>テーブル・QR</h3><p>テーブルの登録とQRの印刷。テイクアウトの入口のQRとURL。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="16" cy="16" r="5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/></svg><h3>お店の設定・通知</h3><p>営業の形、営業時間、ラストオーダー、定休日、テイクアウトの受付枠、LINE通知。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="11" r="5"/><path d="M3 27c0-5 4-8 9-8s9 3 9 8"/><path d="M22 7a4 4 0 0 1 0 8M25 19c3 1 4 4 4 8"/></svg><h3>スタッフ</h3><p>ログインIDの発行、パスワードの再設定、停止。スタッフとオーナーの権限。</p></div>
+    <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M16 4l10 4v7c0 7-5 11-10 13-5-2-10-6-10-13V8z"/></svg><h3>お客さま・操作ログ</h3><p>LINEで注文したお客さまの一覧（オーナーだけ）。誰がいつ何をしたかの記録。</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="sec-head">
+    <h2>はじめる手順</h2>
+    <p>はじめての日に、オーナーが一度だけ行います。</p>
+  </div>
+  <div class="split">
+    <div>
+      <ol class="steps">
+        <li>管理画面にログインし、<b>店名・営業の形・営業時間</b>を決める</li>
+        <li>「メニュー」で<b>カテゴリと商品</b>を登録する（価格は税込）</li>
+        <li>「テーブル・QR」で<b>テーブル</b>を登録し、<b>QRを印刷</b>してテーブルに置く</li>
+        <li>「スタッフ」で、スタッフごとに<b>ログインID</b>を作る</li>
+        <li>テイクアウトもするなら、入口のURLを<b>LINEのリッチメニュー</b>に設定する</li>
+        <li>自分のスマホで1件試しに注文し、スタッフ画面に届くか確かめる</li>
+      </ol>
+      <p class="note" style="margin-top:16px">QRの写真を持ち帰られて困るときは、そのテーブルの「QRを作り直す」を押します。古いQRは使えなくなるので、印刷し直して置き直してください。</p>
+    </div>
+    <div>
+      <div class="qr-stand" aria-label="テーブルに置くQRのイメージ">
+        <div class="no">A1</div>
+        <svg class="qr" viewBox="0 0 25 25" aria-hidden="true"></svg>
+        <small>LINEで読み取って注文</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="sec-head">
+    <h2>安心のための決まりごと</h2>
+  </div>
+  <div class="rules">
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><rect x="8" y="18" width="28" height="20" rx="4"/><path d="M14 18v-5a8 8 0 0 1 16 0v5"/></svg><div><h3>なりすまし注文を防ぐ</h3><p>お客さまはLINEでログインし、お店のサーバーがLINEに本人かどうかを確かめます。テーブルのQRは署名付きで、作り直せば古いものは使えません。</p></div></div>
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><path d="M10 22h24M22 10v24" /><circle cx="22" cy="22" r="17"/></svg><div><h3>二重の注文・二重の会計を防ぐ</h3><p>電波が悪くて送り直しても、同じ注文は1回だけ。会計中に注文が増えたら、金額を確かめるよう止まります。</p></div></div>
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><rect x="8" y="6" width="28" height="34" rx="4"/><path d="M14 15h16M14 22h16M14 29h10"/></svg><div><h3>金額はお店のメニューで計算</h3><p>お客さまの画面から送られた金額は使いません。注文した時点の名前と価格で残るので、あとで価格を変えても伝票は変わりません。</p></div></div>
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><circle cx="22" cy="16" r="7"/><path d="M8 38c0-8 6-12 14-12s14 4 14 12"/></svg><div><h3>個人情報はオーナーだけ</h3><p>お客さまの一覧はオーナーだけが見られます。スタッフの会計画面には、LINEの表示名しか出ません。</p></div></div>
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><path d="M8 12h28M8 22h28M8 32h18"/><circle cx="34" cy="32" r="4"/></svg><div><h3>操作はすべて記録</h3><p>取り消し・会計・返金・設定の変更は、誰がいつ行ったか「操作ログ」に残ります。取り消しには理由が必要です。</p></div></div>
+    <div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><rect x="6" y="10" width="32" height="24" rx="4"/><path d="M14 22h4l2-4 4 8 2-4h4"/></svg><div><h3>パスワードを守る</h3><p>ログインに5回続けて失敗すると、15分間ログインできなくなります。パスワードは10文字以上です。</p></div></div>
+  </div>
+</section>
+
+<section id="trouble">
+  <div class="sec-head">
+    <h2>困ったとき</h2>
+  </div>
+  <div class="faq">
+    <details><summary>お客さまが「注文できない」と言う</summary><p>営業時間・ラストオーダー・定休日・受付停止・営業の形を「お店の設定・通知」で確かめてください。商品が売り切れや販売時間外になっていないかも見てください。</p></details>
+    <details><summary>「このQRコードは使えなくなっています」と出る</summary><p>そのテーブルのQRを作り直した可能性があります。最新のQRを印刷して置き直してください。</p></details>
+    <details><summary>新しい注文の音が鳴らない</summary><p>スタッフ画面で「音をオンにする」を押したか、端末の音量・マナーモード、画面を開いたままにしているかを確かめてください。</p></details>
+    <details><summary>ポイントが付かない</summary><p>LINEで注文した人がいる伝票か確かめてください。管理画面の「連携の状態」に「失敗」が出ていれば、「もう一度送る」で送り直せます（二重には付きません）。</p></details>
+    <details><summary>LINEの通知が届かない</summary><p>通知がオンになっているか、お客さまがお店のLINEを友だち追加しているかを確かめてください。届かなかったものは「連携の状態」に記録されています。</p></details>
+    <details><summary>間違えて会計してしまった</summary><p>オーナーが管理画面の「売上・伝票」から、その伝票を「返金」にします。売上から外れ、付けたポイントも取り消されます。</p></details>
+  </div>
+</section>
+
+<footer>Zerdy（ゼルディ）— L Harness 用のLINEモバイルオーダー 0.1.0 のガイドです。くわしい設定は、オーナー向け説明書（owner-guide.md）を見てください。画面のイラストはイメージで、店名や金額は見本です。</footer>
+
+</div>
+
+<script>
+// QR のイラスト（毎回同じ模様になるよう、決まった数列で作る。実際のQRではありません）
+(function () {
+  var seed = 11;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  var cells = '';
+  function finder(x, y) {
+    return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#1f2530"/>' +
+      '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/>' +
+      '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#1f2530"/>';
+  }
+  for (var y = 0; y < 25; y++) for (var x = 0; x < 25; x++) {
+    var inFinder = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+    if (!inFinder && rnd() > 0.52) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#1f2530"/>';
+  }
+  var svg = '<rect width="25" height="25" fill="#fff"/>' + cells + finder(0, 0) + finder(18, 0) + finder(0, 18);
+  document.querySelectorAll('svg.qr').forEach(function (el) { el.innerHTML = svg; });
+})();
+</script>
+</body>
+</html>

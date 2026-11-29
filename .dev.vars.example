@@ -1,0 +1,18 @@
+# ローカル専用の秘密の値。このファイルを .dev.vars にコピーして値を入れてください。
+# .dev.vars は Git に含めません。本番は `npx wrangler secret put <名前>` で設定します。
+
+# L HarnessのAPIキー。未設定でも確認モードの記録はできます。
+LINE_HARNESS_API_KEY=
+
+# テーブルQRとお客さまセッションの署名鍵（32文字以上のランダムな文字列。2つは別の値に）
+QR_SIGNING_SECRET=change-me-qr-secret-at-least-32-characters
+SESSION_SECRET=change-me-session-secret-at-least-32-chars
+
+# 会員カードの POINTS_API_SECRET と同じ値（32文字以上）。ポイント連携をしないなら空のまま。
+MEMBER_CARD_API_SECRET=
+
+# ローカル確認用の開発ログイン。localhost でだけ有効。本番では絶対に設定しないでください。
+DEV_FAKE_LIFF=true
+
+# 「話して注文」で使う Claude API のキー（任意。なければ機能は出ません。ローカルでは DEV_FAKE_LIFF=true なら簡易の聞き取りで試せます）
+# ANTHROPIC_API_KEY=
